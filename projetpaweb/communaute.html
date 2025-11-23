@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Communauté - GameStore</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        .community-container {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 30px;
+            max-width: 1400px;
+            margin: 100px auto 40px;
+            padding: 0 20px;
+        }
+
+        .feed-section {
+            background: var(--bg-secondary);
+            border-radius: 15px;
+            padding: 25px;
+        }
+
+        .create-post {
+            background: var(--bg-card);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .create-post textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            resize: vertical;
+            font-family: inherit;
+            margin-bottom: 10px;
+        }
+
+        .post-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .post-action-icons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .post-action-btn {
+            background: transparent;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 6px;
+            transition: background 0.3s;
+        }
+
+        .post-action-btn:hover {
+            background: var(--bg-hover);
+        }
+
+        .btn-post {
+            background: var(--accent-primary);
+            color: white;
+            padding: 10px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .post-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: transform 0.2s;
+        }
+
+        .post-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .post-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+        }
+
+        .post-author-info h3 {
+            color: var(--text-primary);
+            margin: 0 0 5px 0;
+            font-size: 16px;
+        }
+
+        .post-time {
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        .post-content {
+            color: var(--text-primary);
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .post-image {
+            width: 100%;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .post-stats {
+            display: flex;
+            gap: 20px;
+            padding: 15px 0;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .stat-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .stat-btn:hover {
+            color: var(--accent-primary);
+        }
+
+        .stat-btn.liked {
+            color: #e74c3c;
+        }
+
+        .comments-section {
+            margin-top: 15px;
+        }
+
+        .comment {
+            display: flex;
+            gap: 10px;
+            margin: 10px 0;
+            padding: 10px;
+            background: var(--bg-primary);
+            border-radius: 8px;
+        }
+
+        .comment-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+        }
+
+        .comment-content {
+            flex: 1;
+        }
+
+        .comment-author {
+            font-weight: bold;
+            color: var(--text-primary);
+            font-size: 14px;
+        }
+
+        .comment-text {
+            color: var(--text-secondary);
+            font-size: 13px;
+            margin-top: 3px;
+        }
+
+        .comment-input {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .comment-input input {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        .chat-sidebar {
+            background: var(--bg-secondary);
+            border-radius: 15px;
+            padding: 20px;
+            height: calc(100vh - 150px);
+            position: sticky;
+            top: 100px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .online-users {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .user-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-bottom: 8px;
+        }
+
+        .user-item:hover {
+            background: var(--bg-hover);
+        }
+
+        .user-avatar-small {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            position: relative;
+        }
+
+        .status-dot {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 12px;
+            height: 12px;
+            background: #2ecc71;
+            border: 2px solid var(--bg-secondary);
+            border-radius: 50%;
+        }
+
+        .user-info h4 {
+            color: var(--text-primary);
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .user-status {
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+
+        .chat-box {
+            background: var(--bg-card);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+        }
+
+        .chat-message {
+            margin: 10px 0;
+            padding: 10px;
+            background: var(--bg-primary);
+            border-radius: 8px;
+        }
+
+        .chat-message.own {
+            background: var(--accent-primary);
+            color: white;
+            margin-left: 20px;
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        @media (max-width: 1024px) {
+            .community-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .chat-sidebar {
+                height: auto;
+                position: relative;
+                top: 0;
+            }
+        }
+    </style>
+</head>
+<body class="platform-page">
+    <!-- Navigation -->
+    <nav class="platform-nav">
+        <div class="nav-left">
+            <h1 class="nav-logo">🎮 GameStore</h1>
+            <div class="nav-links">
+                <a href="plateforme.html" class="nav-link">Boutique</a>
+                <a href="mes-jeux.html" class="nav-link">Ma Bibliothèque</a>
+                <a href="profil.html" class="nav-link">Profil</a>
+                <a href="communaute.html" class="nav-link active">Communauté</a>
+            </div>
+        </div>
+        <div class="nav-right">
+            <button id="theme-toggle" class="btn-icon" title="Changer de thème">🌙</button>
+            <div class="user-menu">
+                <span id="user-name">Utilisateur</span>
+                <button id="logout-btn" class="btn btn-small">Déconnexion</button>
+            </div>
+        </div>
+    </nav>
+
+    <div id="notification" class="notification-toast" style="display: none;"></div>
+
+    <div class="community-container">
+        <!-- Feed Principal -->
+        <div class="feed-section">
+            <h2 style="color: var(--text-primary); margin-bottom: 25px;">📰 Fil d'actualité</h2>
+            
+            <!-- Créer une publication -->
+            <div class="create-post">
+                <textarea id="post-content" placeholder="Partagez quelque chose avec la communauté..."></textarea>
+                <div class="post-actions">
+                    <div class="post-action-icons">
+                        <button class="post-action-btn" title="Ajouter une image" onclick="$('#image-input').click()">🖼️</button>
+                        <button class="post-action-btn" title="Ajouter un emoji">😀</button>
+                        <input type="file" id="image-input" accept="image/*" style="display:none;">
+                    </div>
+                    <button class="btn-post" onclick="createPost()">Publier</button>
+                </div>
+                <div id="image-preview" style="margin-top:10px;"></div>
+            </div>
+
+            <!-- Publications -->
+            <div id="posts-container"></div>
+        </div>
+
+        <!-- Chat Sidebar -->
+        <div class="chat-sidebar">
+            <div class="chat-header">💬 Utilisateurs en ligne</div>
+            <div class="online-users" id="online-users"></div>
+            <div class="chat-box" id="chat-box"></div>
+            <div class="chat-input" id="chat-input" style="display:none;">
+                <input type="text" placeholder="Votre message..." id="message-input">
+                <button class="btn-post" onclick="sendMessage()">Envoyer</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/community.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+http://localhost/projetpaweb/php/config/install.php

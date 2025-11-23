@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mise à jour complète des images</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .update-btn {
+            background: #4CAF50;
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            display: block;
+            margin: 30px auto;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+            transition: all 0.3s;
+        }
+        .update-btn:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.6);
+        }
+        .status {
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        .success { background: #d4edda; color: #155724; border: 2px solid #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border: 2px solid #f5c6cb; }
+        .info { background: #d1ecf1; color: #0c5460; border: 2px solid #bee5eb; }
+        .progress {
+            margin: 20px 0;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: #667eea;
+        }
+        #log {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            max-height: 400px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 Mise à jour automatique de toutes les images des jeux</h1>
+        
+        <div class="status info">
+            <strong>ℹ️ Information :</strong> Ce script va mettre à jour les images de tous les jeux avec leurs vraies photos depuis Internet.
+        </div>
+
+        <button class="update-btn" onclick="updateAllGamesImages()">🚀 Mettre à jour toutes les images</button>
+
+        <div id="progress" class="progress" style="display: none;"></div>
+        <div id="status" style="display: none;"></div>
+        <div id="log"></div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        const gameImages = {
+            'Among Us': 'https://cdn.cloudflare.steamstatic.com/steam/apps/945360/header.jpg',
+            'Apex Legends': 'https://cdn1.epicgames.com/offer/2593f1b4c6b84748ad372b56d0e826a2/EGS_ApexLegends_RespawnEntertainment_S1_2560x1440-9d9f896e5a7fc9bc9b1b65e5e4c9e949',
+            'Counter-Strike: Global Offensive': 'https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg',
+            'Cyberpunk 2077': 'https://image.api.playstation.com/vulcan/ap/rnd/202111/3013/cKZ4tKNFj9C00giTzYtH8PF1.png',
+            'Elden Ring': 'https://image.api.playstation.com/vulcan/ap/rnd/202110/2000/aGhopp3MHppi7kooGE2Dtt8C.png',
+            'FIFA 23': 'https://image.api.playstation.com/vulcan/ap/rnd/202207/1210/eeJKyQmnaXaQYO2PkMfz2aQG.png',
+            'Forza Horizon 5': 'https://cdn1.epicgames.com/offer/5da569c8b3894c1f95d46f5e31f65bb8/EGS_ForzaHorizon5StandardEdition_PlaygroundGames_S1_2560x1440-fe5a2e4e4a0f2e90e42e5e618f8c98e6',
+            'God of War': 'https://image.api.playstation.com/vulcan/ap/rnd/202207/1210/4xJ8XB3bi888QTLZYdl7Oi0s.png',
+            'Grand Theft Auto V': 'https://media.rockstargames.com/rockstargames-newsite/img/global/games/fob/1280/V.jpg',
+            'GTA V': 'https://media.rockstargames.com/rockstargames-newsite/img/global/games/fob/1280/V.jpg',
+            'Hollow Knight': 'https://cdn.cloudflare.steamstatic.com/steam/apps/367520/header.jpg',
+            'League of Legends': 'https://cdn1.epicgames.com/offer/24b9b5e323bc40eea252a10cdd3b2f10/EGS_LeagueofLegends_RiotGames_S1_2560x1440-80471666c140f790f28dff68d72c384b',
+            'Minecraft': 'https://www.minecraft.net/content/dam/games/minecraft/key-art/Homepage_Discover-Minecraft-1248x702.jpg',
+            'Portal 2': 'https://cdn.cloudflare.steamstatic.com/steam/apps/620/header.jpg',
+            'Red Dead Redemption 2': 'https://media.rockstargames.com/rockstargames-newsite/img/global/games/fob/1280/reddeadredemption2.jpg',
+            'Rocket League': 'https://cdn1.epicgames.com/offer/9773aa1aa54f4f7b80e44bef04986cea/EGS_RocketLeague_PsyonixLLC_S1_2560x1440-5ecf921d8e42cf98c4e1c5f98a9e0bf5',
+            'Stardew Valley': 'https://cdn.cloudflare.steamstatic.com/steam/apps/413150/header.jpg',
+            'Terraria': 'https://cdn.cloudflare.steamstatic.com/steam/apps/105600/header.jpg',
+            'The Last of Us Part I': 'https://image.api.playstation.com/vulcan/ap/rnd/202206/0720/eEczyEMDd2BLa3dtkGJVE9Id.png',
+            'The Witcher 3': 'https://image.api.playstation.com/vulcan/ap/rnd/202211/0711/kh4MUIuMmHlktOHar3lVl6rY.png',
+            'Valorant': 'https://cdn1.epicgames.com/offer/cbd5b3d310a54b12bf3fe8c41994174f/EGS_VALORANT_RiotGames_S1_2560x1440-79f51328d49e0c9dfc7e728ac44774b1'
+        };
+
+        function log(message, type = 'info') {
+            const logDiv = document.getElementById('log');
+            const time = new Date().toLocaleTimeString();
+            const color = type === 'success' ? '#28a745' : type === 'error' ? '#dc3545' : '#6c757d';
+            logDiv.innerHTML += `<div style="color: ${color};">[${time}] ${message}</div>`;
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+
+        async function updateAllGamesImages() {
+            const button = document.querySelector('.update-btn');
+            button.disabled = true;
+            button.innerHTML = '⏳ Mise à jour en cours...';
+            
+            const progressDiv = document.getElementById('progress');
+            progressDiv.style.display = 'block';
+            
+            document.getElementById('log').innerHTML = '';
+            log('🚀 Début de la mise à jour des images...', 'info');
+
+            let updated = 0;
+            let failed = 0;
+            const total = Object.keys(gameImages).length;
+
+            for (const [gameName, imageUrl] of Object.entries(gameImages)) {
+                try {
+                    progressDiv.innerHTML = `⏳ Mise à jour: ${gameName} (${updated + failed + 1}/${total})`;
+                    log(`📥 Mise à jour de: ${gameName}`, 'info');
+
+                    const response = await $.ajax({
+                        url: '../api.php',
+                        method: 'POST',
+                        data: {
+                            action: 'update_game_image_by_name',
+                            game_name: gameName,
+                            image_url: imageUrl
+                        },
+                        dataType: 'json'
+                    });
+
+                    if (response.success) {
+                        updated++;
+                        log(`✅ ${gameName} - Image mise à jour avec succès`, 'success');
+                    } else {
+                        failed++;
+                        log(`❌ ${gameName} - Erreur: ${response.error}`, 'error');
+                    }
+                } catch (error) {
+                    failed++;
+                    log(`❌ ${gameName} - Erreur de connexion`, 'error');
+                }
+                
+                // Petit délai pour éviter de surcharger le serveur
+                await new Promise(resolve => setTimeout(resolve, 200));
+            }
+
+            progressDiv.innerHTML = '';
+            
+            const statusDiv = document.getElementById('status');
+            statusDiv.style.display = 'block';
+            
+            if (failed === 0) {
+                statusDiv.className = 'status success';
+                statusDiv.innerHTML = `🎉 <strong>Succès !</strong> Toutes les images ont été mises à jour (${updated}/${total})`;
+                log('🎉 Mise à jour terminée avec succès !', 'success');
+            } else {
+                statusDiv.className = 'status info';
+                statusDiv.innerHTML = `✅ <strong>Terminé !</strong> ${updated} image(s) mise(s) à jour, ${failed} échec(s)`;
+                log(`⚠️ Mise à jour terminée avec ${failed} erreur(s)`, 'info');
+            }
+
+            button.disabled = false;
+            button.innerHTML = '🔄 Relancer la mise à jour';
+        }
+    </script>
+</body>
+</html>

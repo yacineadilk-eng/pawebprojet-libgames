@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mise à jour des images des jeux</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .game-card {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .game-card img {
+            max-width: 300px;
+            height: auto;
+            border-radius: 5px;
+        }
+        .game-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .update-btn {
+            background: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .update-btn:hover {
+            background: #45a049;
+        }
+        .status {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+    <h1>🎮 Mise à jour des images des jeux</h1>
+    <p>Voici les URLs des vraies images pour chaque jeu. Cliquez sur "Mettre à jour" pour chaque jeu.</p>
+
+    <div class="game-card">
+        <div class="game-title">The Witcher 3</div>
+        <img src="https://image.api.playstation.com/vulcan/ap/rnd/202211/0711/kh4MUIuMmHlktOHar3lVl6rY.png" alt="The Witcher 3">
+        <br><br>
+        <input type="text" id="witcher-url" value="https://image.api.playstation.com/vulcan/ap/rnd/202211/0711/kh4MUIuMmHlktOHar3lVl6rY.png" style="width: 100%; padding: 8px; margin: 10px 0;">
+        <button class="update-btn" onclick="updateGame(1, 'witcher-url', 'witcher-status')">Mettre à jour</button>
+        <div id="witcher-status" class="status" style="display:none;"></div>
+    </div>
+
+    <div class="game-card">
+        <div class="game-title">Cyberpunk 2077</div>
+        <img src="https://image.api.playstation.com/vulcan/ap/rnd/202111/3013/cKZ4tKNFj9C00giTzYtH8PF1.png" alt="Cyberpunk 2077">
+        <br><br>
+        <input type="text" id="cyberpunk-url" value="https://image.api.playstation.com/vulcan/ap/rnd/202111/3013/cKZ4tKNFj9C00giTzYtH8PF1.png" style="width: 100%; padding: 8px; margin: 10px 0;">
+        <button class="update-btn" onclick="updateGame(2, 'cyberpunk-url', 'cyberpunk-status')">Mettre à jour</button>
+        <div id="cyberpunk-status" class="status" style="display:none;"></div>
+    </div>
+
+    <div class="game-card">
+        <div class="game-title">Minecraft</div>
+        <img src="https://www.minecraft.net/content/dam/games/minecraft/key-art/Homepage_Discover-Minecraft-1248x702.jpg" alt="Minecraft">
+        <br><br>
+        <input type="text" id="minecraft-url" value="https://www.minecraft.net/content/dam/games/minecraft/key-art/Homepage_Discover-Minecraft-1248x702.jpg" style="width: 100%; padding: 8px; margin: 10px 0;">
+        <button class="update-btn" onclick="updateGame(3, 'minecraft-url', 'minecraft-status')">Mettre à jour</button>
+        <div id="minecraft-status" class="status" style="display:none;"></div>
+    </div>
+
+    <div class="game-card">
+        <div class="game-title">GTA V</div>
+        <img src="https://media.rockstargames.com/rockstargames-newsite/img/global/games/fob/1280/V.jpg" alt="GTA V">
+        <br><br>
+        <input type="text" id="gtav-url" value="https://media.rockstargames.com/rockstargames-newsite/img/global/games/fob/1280/V.jpg" style="width: 100%; padding: 8px; margin: 10px 0;">
+        <button class="update-btn" onclick="updateGame(4, 'gtav-url', 'gtav-status')">Mettre à jour</button>
+        <div id="gtav-status" class="status" style="display:none;"></div>
+    </div>
+
+    <div class="game-card">
+        <div class="game-title">Red Dead Redemption 2</div>
+        <img src="https://media.rockstargames.com/rockstargames-newsite/img/global/games/fob/1280/reddeadredemption2.jpg" alt="Red Dead Redemption 2">
+        <br><br>
+        <input type="text" id="rdr2-url" value="https://media.rockstargames.com/rockstargames-newsite/img/global/games/fob/1280/reddeadredemption2.jpg" style="width: 100%; padding: 8px; margin: 10px 0;">
+        <button class="update-btn" onclick="updateGame(5, 'rdr2-url', 'rdr2-status')">Mettre à jour</button>
+        <div id="rdr2-status" class="status" style="display:none;"></div>
+    </div>
+
+    <hr style="margin: 40px 0;">
+    <button class="update-btn" style="font-size: 20px; padding: 15px 30px;" onclick="updateAllGames()">🎯 Mettre à jour tous les jeux</button>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        function updateGame(gameId, urlInputId, statusId) {
+            const imageUrl = document.getElementById(urlInputId).value;
+            const statusDiv = document.getElementById(statusId);
+            
+            statusDiv.style.display = 'block';
+            statusDiv.className = 'status';
+            statusDiv.innerHTML = '⏳ Mise à jour en cours...';
+
+            $.ajax({
+                url: '../api.php',
+                method: 'POST',
+                data: {
+                    action: 'update_game_image',
+                    game_id: gameId,
+                    image_url: imageUrl
+                },
+                dataType: 'json',
+                success: function(response) {
+                    if (response.success) {
+                        statusDiv.className = 'status success';
+                        statusDiv.innerHTML = '✅ Image mise à jour avec succès !';
+                    } else {
+                        statusDiv.className = 'status error';
+                        statusDiv.innerHTML = '❌ Erreur : ' + response.error;
+                    }
+                },
+                error: function() {
+                    statusDiv.className = 'status error';
+                    statusDiv.innerHTML = '❌ Erreur de connexion au serveur';
+                }
+            });
+        }
+
+        function updateAllGames() {
+            updateGame(1, 'witcher-url', 'witcher-status');
+            setTimeout(() => updateGame(2, 'cyberpunk-url', 'cyberpunk-status'), 500);
+            setTimeout(() => updateGame(3, 'minecraft-url', 'minecraft-status'), 1000);
+            setTimeout(() => updateGame(4, 'gtav-url', 'gtav-status'), 1500);
+            setTimeout(() => updateGame(5, 'rdr2-url', 'rdr2-status'), 2000);
+        }
+    </script>
+</body>
+</html>

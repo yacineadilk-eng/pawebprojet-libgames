@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plateforme - GameStore</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body class="platform-page">
+    <!-- Navigation -->
+    <nav class="platform-nav">
+        <div class="nav-left">
+            <h1 class="nav-logo">🎮 GameStore</h1>
+            <div class="nav-links">
+                <a href="plateforme.html" class="nav-link active">Boutique</a>
+                <a href="mes-jeux.html" class="nav-link">Ma Bibliothèque</a>
+                <a href="profil.html" class="nav-link">Profil</a>
+                <a href="communaute.html" class="nav-link">Communauté</a>
+            </div>
+        </div>
+        <div class="nav-right">
+            <button id="theme-toggle" class="btn-icon" title="Changer de thème">🌙</button>
+            <div class="cart-icon">
+                🛒 <span id="cart-count" class="badge">0</span>
+            </div>
+            <div class="user-menu">
+                <span id="user-name">Utilisateur</span>
+                <button id="logout-btn" class="btn btn-small">Déconnexion</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Notification -->
+    <div id="notification" class="notification-toast" style="display: none;"></div>
+
+    <!-- Contenu principal -->
+    <div class="platform-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3>Recherche</h3>
+                <input type="text" id="search-input" class="search-input" placeholder="Rechercher un jeu...">
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Catégories</h3>
+                <ul class="category-list">
+                    <li><a href="#" class="category-link active" data-category="all">Tous les jeux</a></li>
+                    <li><a href="#" class="category-link" data-category="RPG">RPG</a></li>
+                    <li><a href="#" class="category-link" data-category="FPS">FPS</a></li>
+                    <li><a href="#" class="category-link" data-category="Action">Action</a></li>
+                    <li><a href="#" class="category-link" data-category="Aventure">Aventure</a></li>
+                    <li><a href="#" class="category-link" data-category="Sport">Sport</a></li>
+                    <li><a href="#" class="category-link" data-category="Course">Course</a></li>
+                    <li><a href="#" class="category-link" data-category="Simulation">Simulation</a></li>
+                    <li><a href="#" class="category-link" data-category="MOBA">MOBA</a></li>
+                    <li><a href="#" class="category-link" data-category="Puzzle">Puzzle</a></li>
+                    <li><a href="#" class="category-link" data-category="Multijoueur">Multijoueur</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Trier par</h3>
+                <select id="sort-select" class="sort-select">
+                    <option value="title-asc">Titre (A-Z)</option>
+                    <option value="title-desc">Titre (Z-A)</option>
+                    <option value="year-desc">Année (Plus récent)</option>
+                    <option value="year-asc">Année (Plus ancien)</option>
+                    <option value="popularity-desc">Popularité (Élevée)</option>
+                    <option value="popularity-asc">Popularité (Faible)</option>
+                    <option value="price-asc">Prix (Croissant)</option>
+                    <option value="price-desc">Prix (Décroissant)</option>
+                </select>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Ma Liste</h3>
+                <button id="view-cart" class="btn btn-secondary btn-block">
+                    🛒 Panier (<span id="cart-count-sidebar">0</span>)
+                </button>
+                <button id="view-wishlist" class="btn btn-secondary btn-block">
+                    ❤️ Wishlist (<span id="wishlist-count">0</span>)
+                </button>
+            </div>
+        </aside>
+
+        <!-- Contenu principal -->
+        <main class="main-content">
+            <div class="content-header">
+                <h2 id="section-title">Tous les jeux</h2>
+                <p id="games-count">Chargement...</p>
+            </div>
+
+            <div id="games-grid" class="games-grid">
+                <!-- Les jeux seront chargés ici par jQuery -->
+            </div>
+
+            <div id="loading" class="loading" style="display: none;">
+                <div class="loading-spinner"></div>
+                <p>Chargement des jeux...</p>
+            </div>
+
+            <div id="no-results" class="no-results" style="display: none;">
+                <p>😕 Aucun jeu trouvé</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Panier -->
+    <div id="cart-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🛒 Mon Panier</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="cart-items">
+                <!-- Les items du panier seront chargés ici -->
+            </div>
+            <div class="modal-footer">
+                <p>Total: <span id="cart-total">0.00 €</span></p>
+                <button id="checkout-btn" class="btn btn-primary">Procéder au paiement</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Wishlist -->
+    <div id="wishlist-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>❤️ Ma Wishlist</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="wishlist-items">
+                <!-- Les items de la wishlist seront chargés ici -->
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/platform.js"></script>
+</body>
+</html>

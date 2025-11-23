@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails du jeu - GameStore</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body class="platform-page">
+    <!-- Navigation -->
+    <nav class="platform-nav">
+        <div class="nav-left">
+            <h1 class="nav-logo">🎮 GameStore</h1>
+            <div class="nav-links">
+                <a href="plateforme.html" class="nav-link">Boutique</a>
+                <a href="mes-jeux.html" class="nav-link">Ma Bibliothèque</a>
+                <a href="profil.html" class="nav-link">Profil</a>
+            </div>
+        </div>
+        <div class="nav-right">
+            <button id="theme-toggle" class="btn-icon" title="Changer de thème">🌙</button>
+            <div class="user-menu">
+                <span id="user-name">Utilisateur</span>
+                <button id="logout-btn" class="btn btn-small">Déconnexion</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Notification -->
+    <div id="notification" class="notification-toast" style="display: none;"></div>
+
+    <!-- Contenu principal -->
+    <div class="game-detail-container">
+        <div class="game-hero">
+            <img id="game-image" src="" alt="Image du jeu" class="game-hero-image">
+            <div class="game-hero-overlay">
+                <div class="game-hero-content">
+                    <h1 id="game-title">Titre du jeu</h1>
+                    <div class="game-meta">
+                        <span class="game-developer" id="game-developer">Développeur</span>
+                        <span class="game-year" id="game-year">2023</span>
+                        <span class="game-category" id="game-category">Catégorie</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-content">
+            <div class="game-main">
+                <div class="game-video">
+                    <h2>🎬 Bande-annonce</h2>
+                    <div class="video-container">
+                        <iframe id="game-video" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                </div>
+
+                <div class="game-description">
+                    <h2>📖 Description</h2>
+                    <p id="game-description">Description du jeu...</p>
+                </div>
+
+                <div class="game-details">
+                    <h2>ℹ️ Détails</h2>
+                    <div class="details-grid">
+                        <div class="detail-item">
+                            <strong>Développeur:</strong>
+                            <span id="detail-developer">-</span>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Année de sortie:</strong>
+                            <span id="detail-year">-</span>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Catégorie:</strong>
+                            <span id="detail-category">-</span>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Taille:</strong>
+                            <span id="detail-size">-</span>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Note:</strong>
+                            <span id="detail-rating">-</span>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Popularité:</strong>
+                            <span id="detail-popularity">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-sidebar">
+                <div class="game-price-box">
+                    <div class="price-header">
+                        <h3>Acheter ce jeu</h3>
+                        <div class="price" id="game-price">0.00 €</div>
+                    </div>
+                    
+                    <div class="rating-display">
+                        <div class="stars" id="game-stars">
+                            ⭐⭐⭐⭐⭐
+                        </div>
+                        <span id="rating-text">5.0/5</span>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button id="install-btn" class="btn btn-primary btn-block">
+                            📥 Installer
+                        </button>
+                        <button id="add-to-cart-btn" class="btn btn-secondary btn-block">
+                            🛒 Ajouter au panier
+                        </button>
+                        <button id="add-to-wishlist-btn" class="btn btn-secondary btn-block">
+                            ❤️ Ajouter à la wishlist
+                        </button>
+                    </div>
+
+                    <!-- Barre de progression d'installation -->
+                    <div id="install-progress" class="install-progress" style="display: none;">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                        <p class="progress-text">
+                            Installation en cours... <span id="progress-percent">0%</span>
+                        </p>
+                    </div>
+
+                    <div class="game-info-box">
+                        <h4>📋 Configuration requise</h4>
+                        <ul>
+                            <li>OS: Windows 10/11</li>
+                            <li>Processeur: Intel Core i5</li>
+                            <li>Mémoire: 8 GB RAM</li>
+                            <li>Carte graphique: GTX 1060</li>
+                            <li>Espace disque: <span id="req-size">50 GB</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="back-button">
+                    <a href="plateforme.html" class="btn btn-secondary btn-block">
+                        ← Retour à la boutique
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/install-animation.js"></script>
+    <script src="assets/js/game-detail.js"></script>
+</body>
+</html>

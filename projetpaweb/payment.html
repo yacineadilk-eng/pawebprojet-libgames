@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paiement - GameStore</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        .payment-container {
+            max-width: 600px;
+            margin: 80px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        .payment-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .payment-header h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .game-summary {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        .game-summary img {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        .game-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .game-price {
+            font-size: 32px;
+            color: #28a745;
+            font-weight: bold;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #1a9fff;
+        }
+        .card-icons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .card-icon {
+            font-size: 32px;
+        }
+        .expiry-cvv {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 15px;
+        }
+        .btn-pay {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .btn-pay:hover {
+            transform: translateY(-2px);
+        }
+        .btn-pay:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+            animation: shake 0.5s;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        .secure-badge {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+        .secure-badge i {
+            color: #28a745;
+        }
+    </style>
+</head>
+<body>
+    <div class="payment-container">
+        <div class="payment-header">
+            <h1>💳 Paiement sécurisé</h1>
+            <p>Finalisez votre achat</p>
+        </div>
+
+        <div class="game-summary">
+            <img id="game-image" src="" alt="Jeu">
+            <div class="game-title" id="game-title"></div>
+            <div class="game-price" id="game-price"></div>
+        </div>
+
+        <form id="payment-form">
+            <div class="form-group">
+                <label for="card-name">Nom du titulaire</label>
+                <input type="text" id="card-name" placeholder="Jean Dupont" required>
+            </div>
+
+            <div class="form-group">
+                <label for="card-number">Numéro de carte</label>
+                <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                <div class="card-icons">
+                    <span class="card-icon">💳</span>
+                    <span class="card-icon" title="Visa">🔵</span>
+                    <span class="card-icon" title="Mastercard">🔴</span>
+                    <span class="card-icon" title="American Express">🟦</span>
+                </div>
+            </div>
+
+            <div class="expiry-cvv">
+                <div class="form-group">
+                    <label for="card-expiry">Date d'expiration</label>
+                    <input type="text" id="card-expiry" placeholder="MM/AA" maxlength="5" required>
+                </div>
+                <div class="form-group">
+                    <label for="card-cvv">CVV</label>
+                    <input type="text" id="card-cvv" placeholder="123" maxlength="3" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-pay" id="pay-btn">
+                <span id="pay-text">Payer maintenant</span>
+                <span id="pay-loading" style="display:none;">⏳ Traitement...</span>
+            </button>
+
+            <div class="error-message" id="error-message">
+                ❌ <strong>Paiement refusé</strong><br>
+                Votre banque a refusé cette transaction. Veuillez vérifier vos informations ou contacter votre banque.
+            </div>
+
+            <div class="secure-badge">
+                🔒 Paiement 100% sécurisé et crypté
+            </div>
+        </form>
+
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="javascript:history.back()" style="color: #666; text-decoration: none;">← Retour</a>
+        </div>
+    </div>
+
+    <script>
+        let gameData = {};
+
+        $(document).ready(function() {
+            // Récupérer les données du jeu depuis l'URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const gameId = urlParams.get('game');
+            
+            if (gameId) {
+                loadGameData(gameId);
+            } else {
+                window.location.href = 'plateforme.html';
+            }
+
+            // Formatage automatique du numéro de carte
+            $('#card-number').on('input', function() {
+                let value = $(this).val().replace(/\s/g, '');
+                let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+                $(this).val(formattedValue);
+            });
+
+            // Formatage de la date d'expiration
+            $('#card-expiry').on('input', function() {
+                let value = $(this).val().replace(/\D/g, '');
+                if (value.length >= 2) {
+                    value = value.slice(0, 2) + '/' + value.slice(2, 4);
+                }
+                $(this).val(value);
+            });
+
+            // Seulement des chiffres pour CVV
+            $('#card-cvv').on('input', function() {
+                $(this).val($(this).val().replace(/\D/g, ''));
+            });
+
+            // Traitement du formulaire
+            $('#payment-form').on('submit', function(e) {
+                e.preventDefault();
+                processPayment();
+            });
+        });
+
+        function loadGameData(gameId) {
+            $.ajax({
+                url: 'php/api.php',
+                method: 'GET',
+                data: { action: 'get_game', id: gameId },
+                dataType: 'json',
+                success: function(response) {
+                    if (response.success && response.game) {
+                        gameData = response.game;
+                        $('#game-title').text(gameData.title);
+                        $('#game-price').text(gameData.price + ' €');
+                        $('#game-image').attr('src', gameData.image);
+                    }
+                },
+                error: function() {
+                    alert('Erreur lors du chargement du jeu');
+                    window.location.href = 'plateforme.html';
+                }
+            });
+        }
+
+        function processPayment() {
+            const cardName = $('#card-name').val().trim();
+            const cardNumber = $('#card-number').val().replace(/\s/g, '');
+            const cardExpiry = $('#card-expiry').val();
+            const cardCVV = $('#card-cvv').val();
+
+            // Validation basique
+            if (!cardName || cardNumber.length < 13 || !cardExpiry.includes('/') || cardCVV.length < 3) {
+                $('#error-message').text('❌ Veuillez remplir tous les champs correctement.').fadeIn();
+                return;
+            }
+
+            // Désactiver le bouton
+            $('#pay-btn').prop('disabled', true);
+            $('#pay-text').hide();
+            $('#pay-loading').show();
+            $('#error-message').hide();
+
+            // Simuler un traitement (toujours refusé après 2 secondes)
+            setTimeout(function() {
+                $('#pay-btn').prop('disabled', false);
+                $('#pay-text').show();
+                $('#pay-loading').hide();
+                
+                // Afficher le message d'erreur
+                $('#error-message').html(`
+                    ❌ <strong>Paiement refusé</strong><br>
+                    Transaction refusée par votre banque.<br>
+                    <small>Code erreur: ${Math.random().toString(36).substr(2, 9).toUpperCase()}</small>
+                `).fadeIn();
+
+                // Animation shake
+                $('.payment-container').addClass('shake');
+                setTimeout(() => $('.payment-container').removeClass('shake'), 500);
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

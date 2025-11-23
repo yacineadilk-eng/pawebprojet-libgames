@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - GameStore</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-box">
+            <div class="auth-header">
+                <h1>🎮 GameStore</h1>
+                <h2>Se connecter</h2>
+                <p>Bienvenue ! Connectez-vous à votre compte</p>
+            </div>
+
+            <div id="notification" class="notification" style="display: none;"></div>
+
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="email">Adresse email</label>
+                    <input type="email" id="email" name="email" placeholder="vous@exemple.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Mot de passe</label>
+                    <input type="password" id="password" name="password" placeholder="Entrez votre mot de passe" required>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <label>
+                        <input type="checkbox" id="remember" name="remember">
+                        <span>Se souvenir de moi</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    <span class="btn-text">Se connecter</span>
+                    <span class="btn-loading" style="display: none;">⏳ Connexion en cours...</span>
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Pas encore de compte ? <a href="inscription.html">S'inscrire</a></p>
+                <p><a href="index.html">← Retour à l'accueil</a></p>
+            </div>
+        </div>
+
+        <div class="auth-decoration">
+            <div class="decoration-card">
+                <h3>👋 Bon retour !</h3>
+                <p>Retrouvez votre bibliothèque de jeux</p>
+            </div>
+            <div class="decoration-card">
+                <h3>📥 Installation</h3>
+                <p>Continuez vos téléchargements</p>
+            </div>
+            <div class="decoration-card">
+                <h3>🎯 Nouveautés</h3>
+                <p>Découvrez les derniers jeux ajoutés</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Animation d'entrée
+            $('.auth-box').hide().fadeIn(800);
+            $('.decoration-card').each(function(index) {
+                $(this).delay(index * 200).fadeIn(600);
+            });
+
+            // Gestion du formulaire de connexion
+            $('#loginForm').on('submit', function(e) {
+                e.preventDefault();
+                
+                const email = $('#email').val().trim();
+                const password = $('#password').val();
+                const remember = $('#remember').is(':checked');
+
+                if (!email || !password) {
+                    showNotification('Veuillez remplir tous les champs', 'error');
+                    return;
+                }
+
+                // Afficher le loader
+                $('.btn-text').hide();
+                $('.btn-loading').show();
+                $('button[type="submit"]').prop('disabled', true);
+
+                // Envoyer la requête AJAX
+                $.ajax({
+                    url: 'php/api.php',
+                    method: 'POST',
+                    data: {
+                        action: 'login',
+                        email: email,
+                        password: password,
+                        remember: remember.toString()
+                    },
+                    dataType: 'json',
+                    success: function(response) {
+                        if (response.success) {
+                            showNotification('✅ Connexion réussie ! Redirection...', 'success');
+                            setTimeout(function() {
+                                window.location.href = 'plateforme.html';
+                            }, 1000);
+                        } else {
+                            showNotification('❌ ' + response.error, 'error');
+                            resetButton();
+                        }
+                    },
+                    error: function(xhr) {
+                        const response = xhr.responseJSON || {};
+                        showNotification('❌ ' + (response.error || 'Erreur lors de la connexion'), 'error');
+                        resetButton();
+                    }
+                });
+            });
+
+            function showNotification(message, type) {
+                const notification = $('#notification');
+                notification
+                    .removeClass('notification-success notification-error')
+                    .addClass('notification-' + type)
+                    .html(message)
+                    .fadeIn(300);
+
+                setTimeout(function() {
+                    notification.fadeOut(300);
+                }, 5000);
+            }
+
+            function resetButton() {
+                $('.btn-text').show();
+                $('.btn-loading').hide();
+                $('button[type="submit"]').prop('disabled', false);
+            }
+
+            // Animation des inputs
+            $('.form-group input').on('focus', function() {
+                $(this).parent().addClass('focused');
+            }).on('blur', function() {
+                if (!$(this).val()) {
+                    $(this).parent().removeClass('focused');
+                }
+            });
+
+            // Animation du checkbox
+            $('#remember').on('change', function() {
+                $(this).parent().toggleClass('checked');
+            });
+        });
+    </script>
+</body>
+</html>

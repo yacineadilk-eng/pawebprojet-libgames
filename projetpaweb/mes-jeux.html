@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ma Bibliothèque - GameStore</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body class="platform-page">
+    <!-- Navigation -->
+    <nav class="platform-nav">
+        <div class="nav-left">
+            <h1 class="nav-logo">🎮 GameStore</h1>
+            <div class="nav-links">
+                <a href="plateforme.html" class="nav-link">Boutique</a>
+                <a href="mes-jeux.html" class="nav-link active">Ma Bibliothèque</a>
+                <a href="profil.html" class="nav-link">Profil</a>
+            </div>
+        </div>
+        <div class="nav-right">
+            <button id="theme-toggle" class="btn-icon" title="Changer de thème">🌙</button>
+            <div class="user-menu">
+                <span id="user-name">Utilisateur</span>
+                <button id="logout-btn" class="btn btn-small">Déconnexion</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Notification -->
+    <div id="notification" class="notification-toast" style="display: none;"></div>
+
+    <!-- Contenu principal -->
+    <div class="platform-container">
+        <main class="main-content full-width">
+            <div class="content-header">
+                <h2>🎮 Ma Bibliothèque</h2>
+                <p id="installed-count">Chargement...</p>
+            </div>
+
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="installed">Jeux Installés</button>
+                <button class="tab-btn" data-tab="minigames">Mini-Jeux</button>
+            </div>
+
+            <!-- Tab: Jeux Installés -->
+            <div id="installed-tab" class="tab-content active">
+                <div id="installed-games" class="games-grid">
+                    <!-- Les jeux installés seront chargés ici -->
+                </div>
+
+                <div id="no-installed" class="no-results">
+                    <p>😕 Vous n'avez pas encore installé de jeux</p>
+                    <a href="plateforme.html" class="btn btn-primary">Découvrir des jeux</a>
+                </div>
+            </div>
+
+            <!-- Tab: Mini-Jeux -->
+            <div id="minigames-tab" class="tab-content">
+                <div class="minigames-grid">
+                    <div class="minigame-card" data-game="tictactoe">
+                        <div class="minigame-icon">⭕</div>
+                        <h3>Tic-Tac-Toe</h3>
+                        <p>Jeu classique de morpion</p>
+                        <button class="btn btn-primary btn-play" data-game="tictactoe">Jouer</button>
+                    </div>
+                    <div class="minigame-card" data-game="snake">
+                        <div class="minigame-icon">🐍</div>
+                        <h3>Snake</h3>
+                        <p>Le serpent gourmand</p>
+                        <button class="btn btn-primary btn-play" data-game="snake">Jouer</button>
+                    </div>
+                    <div class="minigame-card" data-game="memory">
+                        <div class="minigame-icon">🧠</div>
+                        <h3>Memory</h3>
+                        <p>Testez votre mémoire</p>
+                        <button class="btn btn-primary btn-play" data-game="memory">Jouer</button>
+                    </div>
+                    <div class="minigame-card" data-game="flappy">
+                        <div class="minigame-icon">🐦</div>
+                        <h3>Flappy Bird</h3>
+                        <p>Volez entre les obstacles</p>
+                        <button class="btn btn-primary btn-play" data-game="flappy">Jouer</button>
+                    </div>
+                    <div class="minigame-card" data-game="rps">
+                        <div class="minigame-icon">✊</div>
+                        <h3>Pierre-Feuille-Ciseaux</h3>
+                        <p>Affrontez l'ordinateur</p>
+                        <button class="btn btn-primary btn-play" data-game="rps">Jouer</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Mini-Jeu -->
+    <div id="minigame-modal" class="modal modal-large" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="minigame-title">Mini-Jeu</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <iframe id="minigame-frame" src="" frameborder="0"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/library.js"></script>
+</body>
+</html>

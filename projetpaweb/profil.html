@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Profil - GameStore</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body class="platform-page">
+    <!-- Navigation -->
+    <nav class="platform-nav">
+        <div class="nav-left">
+            <h1 class="nav-logo">🎮 GameStore</h1>
+            <div class="nav-links">
+                <a href="plateforme.html" class="nav-link">Boutique</a>
+                <a href="mes-jeux.html" class="nav-link">Ma Bibliothèque</a>
+                <a href="profil.html" class="nav-link active">Profil</a>
+            </div>
+        </div>
+        <div class="nav-right">
+            <button id="theme-toggle" class="btn-icon" title="Changer de thème">🌙</button>
+            <div class="user-menu">
+                <span id="user-name">Utilisateur</span>
+                <button id="logout-btn" class="btn btn-small">Déconnexion</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Notification -->
+    <div id="notification" class="notification-toast" style="display: none;"></div>
+
+    <!-- Contenu principal -->
+    <div class="platform-container">
+        <main class="main-content full-width">
+            <div class="profile-container">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <img id="profile-photo" src="https://ui-avatars.com/api/?name=User&size=200&background=random" alt="Photo de profil">
+                        <button id="change-photo-btn" class="btn-icon-small">📷</button>
+                    </div>
+                    <div class="profile-info">
+                        <h1 id="profile-name">Nom d'utilisateur</h1>
+                        <p id="profile-email">email@exemple.com</p>
+                        <p class="profile-date">Membre depuis: <span id="profile-date">-</span></p>
+                    </div>
+                </div>
+
+                <div class="profile-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">🎮</div>
+                        <div class="stat-info">
+                            <h3 id="stat-games">0</h3>
+                            <p>Jeux possédés</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">❤️</div>
+                        <div class="stat-info">
+                            <h3 id="stat-wishlist">0</h3>
+                            <p>Dans la wishlist</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🛒</div>
+                        <div class="stat-info">
+                            <h3 id="stat-cart">0</h3>
+                            <p>Dans le panier</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-info">
+                            <h3 id="stat-level">1</h3>
+                            <p>Niveau</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-section">
+                    <h2>✏️ Modifier mon profil</h2>
+                    <form id="profile-form" class="profile-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="edit-name">Nom d'utilisateur</label>
+                                <input type="text" id="edit-name" name="name" placeholder="Votre nom">
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-photo">URL de la photo</label>
+                                <input type="url" id="edit-photo" name="photo" placeholder="https://...">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <span class="btn-text">Enregistrer les modifications</span>
+                            <span class="btn-loading" style="display: none;">⏳ Enregistrement...</span>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="profile-section">
+                    <h2>🎮 Mes jeux récents</h2>
+                    <div id="recent-games" class="recent-games-list">
+                        <!-- Les jeux récents seront chargés ici -->
+                    </div>
+                </div>
+
+                <div class="profile-section">
+                    <h2>🏆 Achievements</h2>
+                    <div class="achievements-grid">
+                        <div class="achievement-card unlocked">
+                            <div class="achievement-icon">🎯</div>
+                            <h4>Premier pas</h4>
+                            <p>Inscrivez-vous sur GameStore</p>
+                        </div>
+                        <div class="achievement-card" id="achievement-first-game">
+                            <div class="achievement-icon">🎮</div>
+                            <h4>Premier jeu</h4>
+                            <p>Installez votre premier jeu</p>
+                        </div>
+                        <div class="achievement-card" id="achievement-collector">
+                            <div class="achievement-icon">📚</div>
+                            <h4>Collectionneur</h4>
+                            <p>Possédez 5 jeux</p>
+                        </div>
+                        <div class="achievement-card" id="achievement-wishlist">
+                            <div class="achievement-icon">❤️</div>
+                            <h4>Liste de souhaits</h4>
+                            <p>Ajoutez 3 jeux à votre wishlist</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-section danger-zone">
+                    <h2>⚠️ Zone dangereuse</h2>
+                    <button id="delete-account-btn" class="btn btn-danger">Supprimer mon compte</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/profile.js"></script>
+</body>
+</html>
